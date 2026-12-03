@@ -17,6 +17,9 @@ class LogScanner:
     ]
 
     def __init__(self, filepath):
+        # reject anything that is not a usable path string
+        if not isinstance(filepath, str) or not filepath.strip():
+            raise ValueError(f"invalid filepath: {filepath!r}")
         self.filepath = filepath
 
     def scan(self):
