@@ -17,6 +17,9 @@ class LogScanner:
     ]
 
     def __init__(self, filepath):
+        # guard against a missing path
+        if filepath is None:
+            raise ValueError("filepath must not be None")
         self.filepath = filepath
 
     def scan(self):
