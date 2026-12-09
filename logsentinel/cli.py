@@ -1,4 +1,5 @@
 import sys
+import os
 import argparse
 import json
 from logsentinel.scanner import LogScanner
@@ -14,6 +15,9 @@ def main():
     args = parser.parse_args()
     
     if args.command == "scan":
+        if not os.path.isfile(args.path):
+            print(f"Not a file: {args.path}")
+            sys.exit(2)
         scanner = LogScanner(args.path)
         res = scanner.scan()
         if "error" in res:
